@@ -328,8 +328,9 @@ body.menu-open{overflow:hidden;}
 /* Кнопка «Войти» / «Аккаунт» в шапке */
 .auth-slot{margin-left:2px; display:inline-flex; align-items:center;}
 .auth-slot .btn{padding:8px 16px; font-size:14px; white-space:nowrap;}
-.btn-account{background:var(--cocoa);}
+.btn-account{background:var(--cocoa); display:inline-flex; align-items:center; justify-content:center; gap:6px;}
 .btn-account:hover{background:var(--choc);}
+.account-ico{display:none; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
 
 /* ---------- Адаптив ---------- */
 @media (max-width:1100px){
@@ -379,4 +380,15 @@ body.menu-open{overflow:hidden;}
   .about-art{min-height:230px;}
   .about-art .about-knit{width:170px; height:170px;}
   .about-art .about-needles{width:140px; height:140px; left:105px; top:36px;}
+}
+
+/* Профиль на телефоне: круглая кнопка-иконка без имени пользователя */
+@media (max-width:640px){
+  .account-name{display:none;}
+  .account-ico{display:block; width:19px; height:19px;}
+  .auth-slot .btn-account{padding:0; width:36px; height:36px; min-width:36px; flex:0 0 36px; border-radius:50%; line-height:1; justify-content:center;}
+}
+@media (max-width:380px){
+  .account-ico{width:17px; height:17px;}
+  .auth-slot .btn-account{width:32px; height:32px; min-width:32px; flex-basis:32px;}
 }

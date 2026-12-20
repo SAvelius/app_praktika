@@ -42,7 +42,10 @@
       </a>
       <span class="auth-slot">
         {% if request.user.is_authenticated %}
-        <a class="btn sm btn-account" href="{% url 'shop:account' %}">{% firstof request.user.first_name request.user.username %}</a>
+        <a class="btn sm btn-account" href="{% url 'shop:account' %}" title="Личный кабинет" aria-label="Личный кабинет">
+          <svg class="account-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+          <span class="account-name">{% firstof request.user.first_name request.user.username %}</span>
+        </a>
         {% else %}
         <a class="btn sm btn-outline btn-login" href="{% url 'shop:login' %}">Войти</a>
         {% endif %}
