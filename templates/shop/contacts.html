@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Контакты — Мягкие Лапки{% endblock %}
+{% block description %}Свяжитесь с мастерской вязаных сувениров «Мягкие Лапки».{% endblock %}
+
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'shop:index' %}">Главная</a> / Контакты
+</nav>
+
+<section class="section">
+  <div class="container">
+    <h2>Контакты</h2>
+    <p class="lead">Напишите нам — ответим и поможем с выбором</p>
+
+    <div class="contact-grid">
+      <div>
+        <ul class="info-list">
+          <li><b>E-mail:</b> <a href="mailto:hello@myagkielapki.ru">hello@myagkielapki.ru</a></li>
+          <li><b>Телефон:</b> +7 (900) 000-00-00</li>
+          <li><b>Телеграм:</b> @myagkielapki</li>
+          <li><b>ВКонтакте:</b> vk.com/myagkielapki</li>
+          <li><b>Режим работы:</b> ежедневно 10:00–20:00</li>
+          <li><b>Мастерская:</b> г. Москва, ул. Вязаная, д. 1 (по договорённости)</li>
+        </ul>
+      </div>
+      <form class="knit-frame" style="padding:22px;" id="contact-form">
+        <h3>Написать нам</h3>
+        <div class="field">
+          <label for="cname">Имя</label>
+          <input id="cname" name="cname" required placeholder="Ваше имя">
+        </div>
+        <div class="field">
+          <label for="cemail">E-mail</label>
+          <input id="cemail" type="email" name="cemail" required placeholder="you@mail.ru">
+        </div>
+        <div class="field">
+          <label for="cmsg">Сообщение</label>
+          <textarea id="cmsg" name="cmsg" rows="4" required placeholder="Чем можем помочь?"></textarea>
+        </div>
+        <button type="submit" class="btn">Отправить</button>
+        <div id="contact-ok" class="notice" style="display:none;margin-top:14px;">Сообщение отправлено. Спасибо!</div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Доставка и оплата — Мягкие Лапки{% endblock %}
+{% block description %}Условия доставки и оплаты заказов «Мягкие Лапки».{% endblock %}
+
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'shop:index' %}">Главная</a> / Доставка и оплата
+</nav>
+
+<section class="section features-section">
+  <div class="container">
+    <h2>Доставка и оплата</h2>
+    <p class="lead">Как мы доставляем ваши мягкие подарки</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/feature-delivery.jpg' %}" alt="По России"></div>
+        <h3>По России</h3>
+        <p>Доставляем Почтой России и СДЭК. Отправка в течение 1–2 дней.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/delivery-pickup.jpg' %}" alt="Самовывоз"></div>
+        <h3>Самовывоз</h3>
+        <p>Можно забрать заказ в нашей мастерской по предварительной договорённости.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/delivery-payment.jpg' %}" alt="Оплата"></div>
+        <h3>Оплата</h3>
+        <p>Онлайн-картой или наличными при получении. Для подарков — открытка бесплатно.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/delivery-guarantee.jpg' %}" alt="Гарантия"></div>
+        <h3>Гарантия</h3>
+        <p>Индивидуальный пошив по вашим пожеланиям — уточните в заказе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

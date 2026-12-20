@@ -1,0 +1,18 @@
+{
+  "name": "myagkie-lapki",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Мягкие Лапки — сайт магазина вязаных игрушек на Django + Swiper (сборка через Node/esbuild)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "server": "py -3 manage.py runserver 127.0.0.1:8000"
+  },
+  "dependencies": {
+    "swiper": "^14.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

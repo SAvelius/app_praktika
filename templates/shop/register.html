@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Мягкие Лапки{% endblock %}
+{% block description %}Создайте аккаунт в «Мягких Лапках» — сохраняйте любимое, историю и покупки.{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container auth-wrap">
+    <div class="auth-card">
+      <h2>Регистрация</h2>
+      <p class="lead">Создайте аккаунт, чтобы сохранять любимое, историю и покупки</p>
+      <form id="register-form" method="post" action="{% url 'shop:register' %}">
+        {% csrf_token %}
+        <div class="field">
+          <label for="reg-name">Как к вам обращаться</label>
+          <input id="reg-name" name="name" value="{{ name|default:'' }}" required placeholder="Например, Анна">
+        </div>
+        <div class="field">
+          <label for="reg-email">E-mail</label>
+          <input id="reg-email" type="email" name="email" value="{{ email|default:'' }}" required placeholder="you@mail.ru">
+        </div>
+        <div class="field">
+          <label for="reg-pass">Пароль</label>
+          <input id="reg-pass" type="password" name="password" required minlength="4" placeholder="Минимум 4 символа">
+          <span class="auth-hint">Пароль хранится в защищённом виде на сервере.</span>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Создать аккаунт</button>
+        {% if error %}<p class="auth-msg error" style="display:block;">{{ error }}</p>{% endif %}
+      </form>
+      <p class="auth-alt">Уже есть аккаунт? <a href="{% url 'shop:login' %}">Войти</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

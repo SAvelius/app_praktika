@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — Мягкие Лапки{% endblock %}
+{% block description %}Вход в аккаунт «Мягких Лапок».{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container auth-wrap">
+    <div class="auth-card">
+      <h2>Вход</h2>
+      <p class="lead">Войдите, чтобы увидеть свой аккаунт и покупки</p>
+      <form id="login-form" method="post" action="{% url 'shop:login' %}">
+        {% csrf_token %}
+        <div class="field">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" type="email" name="email" value="{{ email|default:'' }}" required placeholder="you@mail.ru">
+        </div>
+        <div class="field">
+          <label for="login-pass">Пароль</label>
+          <input id="login-pass" type="password" name="password" required placeholder="Ваш пароль">
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Войти</button>
+        {% if error %}<p class="auth-msg error" style="display:block;">{{ error }}</p>{% endif %}
+      </form>
+      <p class="auth-alt">Нет аккаунта? <a href="{% url 'shop:register' %}">Зарегистрироваться</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина — Мягкие Лапки{% endblock %}
+{% block description %}Ваша корзина в магазине вязаных сувениров «Мягкие Лапки».{% endblock %}
+
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'shop:index' %}">Главная</a> / Корзина
+</nav>
+
+<section class="section">
+  <div class="container">
+    <h2>Корзина</h2>
+    <p class="lead">Проверьте ваш мягкий заказ</p>
+
+    <div id="order-result" class="notice" style="display:none;">
+      Спасибо! Ваш заказ оформлен. Мы свяжемся с вами в ближайшее время.
+    </div>
+
+    <div class="cart-note" id="cart-empty" style="display:none;">
+      Корзина пуста. Добавьте что-нибудь мягкое — <a href="{% url 'shop:products' %}">перейти в каталог</a>.
+    </div>
+
+    <table class="cart-table">
+      <thead>
+        <tr><th></th><th>Товар</th><th>Кол-во</th><th>Сумма</th></tr>
+      </thead>
+      <tbody id="cart-body">
+        <tr><td colspan="4" style="text-align:center;padding:30px;">Загрузка...</td></tr>
+      </tbody>
+    </table>
+
+    <div class="total-bar">
+      <span style="font-family:Georgia,serif;color:var(--cocoa);font-weight:bold;font-size:20px;">Итого:</span>
+      <span style="font-family:Georgia,serif;color:var(--cocoa);font-weight:bold;font-size:28px;" id="cart-total">0 ₽</span>
+    </div>
+
+    <form id="order-form" class="knit-frame" style="margin-top:24px; padding:24px;">
+      <h3 style="margin-bottom:16px;">Оформление заказа</h3>
+      <div class="field">
+        <label for="name">Ваше имя</label>
+        <input id="name" name="name" required placeholder="Как к вам обращаться">
+      </div>
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+      </div>
+      <div class="field">
+        <label for="addr">Адрес доставки</label>
+        <input id="addr" name="addr" placeholder="Город, улица, дом (или самовывоз)">
+      </div>
+      <div class="field">
+        <label for="gift">Подарочная подача</label>
+        <select id="gift" name="gift">
+          <option value="no">Без упаковки</option>
+          <option value="yes">В подарочной упаковке + открытка</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Оформить заказ</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

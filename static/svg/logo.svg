@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Мягкие Лапки">
+  <!-- Клубок пряжи (тело) -->
+  <defs>
+    <radialGradient id="ball" cx="35%" cy="35%" r="80%">
+      <stop offset="0%" stop-color="#f2b6c4"/>
+      <stop offset="60%" stop-color="#e3769a"/>
+      <stop offset="100%" stop-color="#c65a82"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Витки пряжи на клубке -->
+  <g stroke="#b24a70" stroke-width="4" fill="none" opacity="0.55">
+    <path d="M 78 110 C 95 95, 115 92, 128 108 C 142 124, 132 145, 112 152 C 94 158, 76 148, 72 130"/>
+    <path d="M 92 95 C 108 82, 130 80, 142 96 C 152 112, 140 134, 120 140"/>
+    <path d="M 66 132 C 80 146, 100 152, 114 142 C 126 132, 122 112, 106 104"/>
+  </g>
+
+  <circle cx="100" cy="125" r="48" fill="url(#ball)"/>
+
+  <!-- Спицы -->
+  <line x1="148" y1="85" x2="196" y2="48" stroke="#d9a06b" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="198" cy="46" r="7" fill="#c78a52"/>
+  <line x1="52" y1="120" x2="10" y2="80" stroke="#d9a06b" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="8" cy="78" r="7" fill="#c78a52"/>
+
+  <!-- Мягкая лапка, вывязанная мотком (след клубка) -->
+  <g transform="translate(150,118)">
+    <ellipse cx="0" cy="0" rx="30" ry="34" fill="#f7cfd9"/>
+    <circle cx="0" cy="-18" r="9" fill="#ef9fb5"/>
+    <ellipse cx="-18" cy="6" rx="8" ry="11" fill="#ef9fb5"/>
+    <ellipse cx="19" cy="6" rx="8" ry="11" fill="#ef9fb5"/>
+    <circle cx="0" cy="7" r="7" fill="#ef9fb5"/>
+  </g>
+
+  <!-- Текст -->
+  <text x="200" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="bold" fill="#6b3a52" text-anchor="middle" letter-spacing="2">МЯГКИЕ ЛАПКИ</text>
+  <text x="200" y="176" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#c65a82" text-anchor="middle" letter-spacing="4">вязаные сувениры</text>
+</svg>

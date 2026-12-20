@@ -1,0 +1,37 @@
+/* ============================================================
+   Мягкие Лапки — анимации и движущийся декор
+   ============================================================ */
+
+/* Кнопка-клубок с «ниткой», которая обвивает при ховере */
+.btn.wrapped{position:relative; overflow:hidden;}
+.btn.wrapped::after{
+  content:''; position:absolute; left:-40%; top:50%; width:40%; height:2px;
+  background:var(--yarn); border-radius:2px; transform:rotate(-20deg);
+  transition:left .5s ease;
+}
+.btn.wrapped:hover::after{left:105%;}
+
+/* Плавное появление секций */
+.section, .hero{animation:fadeUp .5s ease both;}
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(12px);}
+  to{opacity:1; transform:none;}
+}
+
+/* Всплывающий тост */
+.toast{
+  position:fixed; bottom:24px; left:50%;
+  transform:translate(-50%, 12px);
+  background:var(--cocoa); color:#fff;
+  padding:12px 22px; border-radius:40px;
+  font-family:Georgia,serif;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  z-index:200; opacity:0;
+  transition:opacity .3s, transform .3s;
+  pointer-events:none;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0);}
+
+@media (prefers-reduced-motion: reduce){
+  .section, .hero, .toast{animation:none; transition:none;}
+}

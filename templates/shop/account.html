@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Аккаунт — Мягкие Лапки{% endblock %}
+{% block description %}Ваш аккаунт в «Мягких Лапках»: личные данные, история и сумма покупок.{% endblock %}
+
+{% block content %}
+<section class="section">
+{% if user.is_authenticated %}
+  <div id="acc-view">
+    <div class="acc-header">
+      <div class="acc-hello">
+        <h1 id="acc-name">Здравствуйте, {% firstof user.first_name user.username %}!</h1>
+        <p id="acc-email">{{ user.email }}</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <a class="btn" href="{% url 'shop:products' %}">К покупкам</a>
+        <form method="post" action="{% url 'shop:logout' %}" style="margin:0;">
+          {% csrf_token %}
+          <button class="btn btn-outline" id="logout-btn" type="submit">Выйти</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="val" id="stat-orders">0</div>
+        <div class="lab">Заказов</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="stat-sum">0 ₽</div>
+        <div class="lab">Сумма покупок</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="stat-items">0</div>
+        <div class="lab">Товаров куплено</div>
+      </div>
+    </div>
+
+    <div class="orders-box">
+      <h2 style="margin-bottom:12px;">История покупок</h2>
+      <div id="orders-list"></div>
+      <p id="orders-empty" style="opacity:.7; font-style:italic;">Пока нет покупок — загляните в каталог.</p>
+    </div>
+  </div>
+{% else %}
+  <div id="guest-view">
+    <div class="guest-note">
+      <h2>Вы не вошли</h2>
+      <p>Войдите или создайте аккаунт, чтобы видеть свои покупки и сумму заказов.</p>
+      <a class="btn" href="{% url 'shop:login' %}">Войти</a>
+      <a class="btn btn-outline" href="{% url 'shop:register' %}">Регистрация</a>
+    </div>
+  </div>
+{% endif %}
+</section>
+{% endblock %}

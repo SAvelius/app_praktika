@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мягкие Лапки — фирменный стиль на носителях</title>
+<style>
+  :root{
+    --pink:#E3769A; --cocoa:#6B3A52; --cream:#FDF6EF; --blush:#F7CFD9;
+    --choc:#3E2A2E; --green:#9CC49A; --honey:#E9B872;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--cream); font-family:'Segoe UI',Arial,sans-serif; color:var(--choc); padding:24px;}
+  h1, h2{font-family:Georgia,serif; color:var(--cocoa);}
+  h1{font-size:28px; margin-bottom:6px;}
+  .sub{color:var(--cocoa); opacity:.75; margin-bottom:24px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+  .card{background:#fff; border:2px solid var(--blush); border-radius:16px; padding:16px; box-shadow:0 6px 18px rgba(107,58,82,.08);}
+  .card h3{font-family:Georgia,serif; color:var(--cocoa); margin-bottom:12px; font-size:18px;}
+
+  /* --- мокапы --- */
+  .box{height:240px; border-radius:10px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+  .num{position:absolute; top:8px; left:10px; background:var(--cocoa); color:#fff; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:bold;}
+
+  .toy-coin{width:64px; height:64px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #f2b6c4, var(--pink) 60%, #c65a82); position:relative;}
+  .toy-coin::after{content:''; position:absolute; inset:14px; border-radius:50%; background:var(--pink);}
+
+  /* 1 коробка */
+  .m1{background:var(--pink);}
+  .m1 .lid{position:absolute; inset:0; border:6px dashed #fff; opacity:.5; border-radius:10px;}
+  /* 2 ярлык */
+  .m2{background:var(--blush);}
+  .m2 .tag{background:#fff; border-radius:10px; padding:14px 18px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.1); max-width:200px;}
+  .m2 .tag .toy-coin{width:48px; height:48px; margin:0 auto 8px;}
+  .m2 .tag .name{font-family:Georgia,serif; color:var(--cocoa); font-weight:bold; font-size:16px;}
+  .m2 .tag .meta{font-size:11px; color:var(--cocoa); opacity:.7; margin-top:4px;}
+  /* 3 пакет */
+  .m3{background:var(--cream);}
+  .m3 .bag{width:160px; height:200px; background:var(--pink); border-radius:8px 8px 4px 4px; position:relative; box-shadow:0 6px 14px rgba(0,0,0,.12);}
+  .m3 .bag::before{content:''; position:absolute; top:-10px; left:36px; right:36px; height:22px; border:6px solid var(--pink); border-bottom:none; border-radius:60px 60px 0 0;}
+  .m3 .bag .logo{position:absolute; top:70px; left:0; right:0; text-align:center; color:#fff;}
+  .m3 .bag .logo .toy-coin{width:44px; height:44px; margin:0 auto 6px;}
+  .m3 .bag .logo .t{font-family:Georgia,serif; font-weight:bold; font-size:15px; letter-spacing:1px;}
+  /* 4 открытка */
+  .m4{background:var(--blush);}
+  .m4 .cardo{width:200px; height:150px; background:#fff; border-radius:8px; padding:14px; position:relative; transform:rotate(-3deg); box-shadow:0 5px 12px rgba(0,0,0,.1);}
+  .m4 .cardo .toy-coin{width:40px; height:40px;}
+  .m4 .cardo .msg{position:absolute; bottom:16px; left:14px; font-family:Georgia,serif; color:var(--honey); font-size:14px; font-style:italic;}
+  /* 5 чек/визитка */
+  .m5{background:var(--cream);}
+  .m5 .vis{width:200px; background:#fff; border-radius:8px; padding:14px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,.08); border:1px solid var(--blush);}
+  .m5 .vis .toy-coin{width:40px; height:40px; margin:0 auto 6px;}
+  .m5 .vis .n{font-family:Georgia,serif; color:var(--cocoa); font-weight:bold; font-size:15px;}
+  .m5 .vis .d{font-size:11px; color:var(--cocoa); opacity:.75; margin-top:6px;}
+</style>
+</head>
+<body>
+  <h1>Фирменный стиль «Мягкие Лапки»</h1>
+  <div class="sub">5 носителей в тематике вязаного подарочного магазина</div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>1. Подарочная упаковка</h3>
+      <div class="box m1"><span class="num">1</span><span class="lid"></span><div class="toy-coin"></div></div>
+    </div>
+    <div class="card">
+      <h3>2. Ярлык на игрушку</h3>
+      <div class="box m2"><span class="num">2</span>
+        <div class="tag"><div class="toy-coin"></div><div class="name">Мягкие Лапки</div><div class="meta">100% хлопок · ручная работа</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>3. Подарочный пакет</h3>
+      <div class="box m3"><span class="num">3</span>
+        <div class="bag"><div class="logo"><div class="toy-coin"></div><div class="t">Мягкие Лапки</div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>4. Открытка</h3>
+      <div class="box m4"><span class="num">4</span>
+        <div class="cardo"><div class="toy-coin"></div><div class="msg">Согреем лапки — порадуем сердце</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>5. Товарный чек / визитка</h3>
+      <div class="box m5"><span class="num">5</span>
+        <div class="vis"><div class="toy-coin"></div><div class="n">Мягкие Лапки</div><div class="d">вязаные сувениры · мягкие лапки</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

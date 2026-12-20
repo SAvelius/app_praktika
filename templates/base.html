@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Мягкие Лапки — вязаные игрушки и сувениры{% endblock %}</title>
+<meta name="theme-color" content="#E3769A">
+<link rel="manifest" href="{% url 'shop:manifest' %}">
+<link rel="apple-touch-icon" href="{% static 'img/icons/icon-192.png' %}">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="{% block description %}Магазин вязаных игрушек-сувениров ручной работы. Мягкие лапки, теплые носки и варежки. Подарки с душой.{% endblock %}">
+<link rel="icon" type="image/png" href="{% static 'img/logo-icon.png' %}">
+<link rel="stylesheet" href="{% static 'css/vendor/swiper.css' %}?v=10">
+<link rel="stylesheet" href="{% static 'css/style.css' %}?v=10">
+<link rel="stylesheet" href="{% static 'css/pages.css' %}?v=10">
+<link rel="stylesheet" href="{% static 'css/animations/animations.css' %}?v=10">
+</head>
+<body{% if request.user.is_authenticated %} data-authenticated="1"{% endif %}>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="burger" type="button" aria-label="Открыть меню" aria-controls="side-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="logo" href="{% url 'shop:index' %}">
+      <img src="{% static 'img/logo-icon.png' %}" alt="Мягкие Лапки">
+      <span>Мягкие Лапки<small>вязаные сувениры</small></span>
+    </a>
+    <div class="actions">
+      <div class="search-box" title="Поиск">
+        <input type="search" placeholder="Поиск..." aria-label="Поиск по сайту">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      </div>
+      <a class="icon-btn" href="{% url 'shop:favorites' %}" title="Любимое">
+        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        <span class="badge fav-count">0</span>
+      </a>
+      <a class="icon-btn" href="{% url 'shop:cart' %}" title="Корзина">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg>
+        <span class="badge cart-count">0</span>
+      </a>
+      <span class="auth-slot">
+        {% if request.user.is_authenticated %}
+        <a class="btn sm btn-account" href="{% url 'shop:account' %}">{% firstof request.user.first_name request.user.username %}</a>
+        {% else %}
+        <a class="btn sm btn-outline btn-login" href="{% url 'shop:login' %}">Войти</a>
+        {% endif %}
+      </span>
+    </div>
+  </div>
+</header>
+
+<aside class="side-menu" id="side-menu" aria-hidden="true" aria-label="Меню сайта">
+  <div class="side-menu-head">
+    <span class="side-menu-title">Меню</span>
+    <button class="side-close" type="button" aria-label="Закрыть меню">×</button>
+  </div>
+  <nav class="side-nav" aria-label="Основное меню">
+    <a href="{% url 'shop:index' %}"{% if request.resolver_match.url_name == 'index' %} class="active"{% endif %}>Главная</a>
+    <a href="{% url 'shop:products' %}"{% if request.resolver_match.url_name == 'products' or request.resolver_match.url_name == 'product' %} class="active"{% endif %}>Каталог</a>
+    <a href="{% url 'shop:favorites' %}"{% if request.resolver_match.url_name == 'favorites' %} class="active"{% endif %}>Любимое</a>
+    <a href="{% url 'shop:about' %}"{% if request.resolver_match.url_name == 'about' %} class="active"{% endif %}>О нас</a>
+    <a href="{% url 'shop:delivery' %}"{% if request.resolver_match.url_name == 'delivery' %} class="active"{% endif %}>Доставка</a>
+    <a href="{% url 'shop:contacts' %}"{% if request.resolver_match.url_name == 'contacts' %} class="active"{% endif %}>Контакты</a>
+  </nav>
+  <div class="side-menu-foot">
+    <h4>Контакты</h4>
+    <a href="mailto:hello@myagkielapki.ru">hello@myagkielapki.ru</a><br>
+    <span>+7 (900) 000-00-00</span>
+  </div>
+</aside>
+<div class="side-overlay" id="side-overlay"></div>
+
+{% block content %}{% endblock %}
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h4>Мягкие Лапки</h4>
+      <p>Вязаные игрушки и сувениры ручной работы. Дарим тепло.</p>
+    </div>
+    <div>
+      <h4>Разделы</h4>
+      <a href="{% url 'shop:index' %}">Главная</a><br>
+      <a href="{% url 'shop:products' %}">Каталог</a><br>
+      <a href="{% url 'shop:favorites' %}">Любимое</a><br>
+      <a href="{% url 'shop:about' %}">О нас</a><br>
+      <a href="{% url 'shop:delivery' %}">Доставка</a><br>
+      <a href="{% url 'shop:contacts' %}">Контакты</a>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <a href="mailto:hello@myagkielapki.ru">hello@myagkielapki.ru</a><br>
+      <span>+7 (900) 000-00-00</span>
+    </div>
+  </div>
+  <div class="copy">© 2026 «Мягкие Лапки». Сделано с душой.</div>
+</footer>
+
+{{ catalog_data|json_script:"catalog-data" }}
+{{ site_urls|json_script:"site-urls" }}
+<script src="{% static 'js/app.js' %}?v=10"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('{% url "shop:sw" %}').catch(function (err) { console.warn('SW error', err); });
+    });
+  }
+</script>
+</body>
+</html>

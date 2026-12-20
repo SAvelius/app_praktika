@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Каталог — Мягкие Лапки{% endblock %}
+{% block description %}Каталог вязаных игрушек-сувениров и сезонной одежды ручной работы.{% endblock %}
+
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'shop:index' %}">Главная</a> / Каталог
+</nav>
+
+<section class="section">
+  <div class="container">
+    <h2>Каталог</h2>
+    <p class="lead">Вязаные игрушки-сувениры и тёплая одежда ручной работы</p>
+
+    <div class="filters">
+      <button class="fbtn active" data-filter="all">Все</button>
+      <button class="fbtn" data-filter="toy">Игрушки-сувениры</button>
+      <button class="fbtn" data-filter="clothes">Сезонная одежда</button>
+    </div>
+
+    <div class="products-grid">
+      {% for p in products %}
+      <div class="product-card knit-card" data-category="{{ p.category }}">
+        <a href="{% url 'shop:product' p.slug %}" class="thumb">
+          {% if p.image %}
+          <img src="{% static p.image %}" alt="{{ p.name }}">
+          {% else %}
+          <div class="knit"></div>
+          {% endif %}
+          {% if p.tag %}<span class="tag{% if p.tag_class %} {{ p.tag_class }}{% endif %}">{{ p.tag }}</span>{% endif %}
+        </a>
+        <div class="product-info">
+          <h3><a href="{% url 'shop:product' p.slug %}">{{ p.name }}</a></h3>
+          <p class="desc">{{ p.short }}</p>
+          <div class="row frows">
+            <span class="price">{{ p.price_fmt }} ₽</span>
+            <button class="btn sm" data-add-cart="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}">В корзину</button>
+            <button class="fav-btn" data-fav="{{ p.id }}" title="В избранное" aria-label="В избранное">
+              <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

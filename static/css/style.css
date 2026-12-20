@@ -1,0 +1,382 @@
+/* ============================================================
+   Мягкие Лапки — базовые стили (переменная, сетка, компоненты)
+   ============================================================ */
+
+:root{
+  --pink:#E3769A;
+  --pink-dark:#C65A82;
+  --cocoa:#6B3A52;
+  --cream:#FDF6EF;
+  --blush:#F7CFD9;
+  --choc:#3E2A2E;
+  --green:#9CC49A;
+  --honey:#E9B872;
+  --yarn:#f2b6c4;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth; overflow-x:clip;}
+body{overflow-x:clip;}
+body{
+  font-family:'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  background:var(--cream);
+  color:var(--choc);
+  line-height:1.6;
+}
+img{max-width:100%; display:block;}
+a{color:var(--pink-dark); text-decoration:none;}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif; color:var(--cocoa);}
+.container{max-width:1180px; margin:0 auto; padding:0 20px;}
+
+/* ---------- Кнопки (вязаные, скруглённые) ---------- */
+.btn{
+  display:inline-block; cursor:pointer; border:none;
+  padding:12px 26px; border-radius:40px;
+  background:var(--pink); color:#fff;
+  font-family:Georgia,serif; font-weight:bold; font-size:16px; letter-spacing:.4px;
+  transition:transform .15s, box-shadow .15s, background .2s;
+  box-shadow:0 4px 10px rgba(198,90,130,.25);
+}
+.btn:hover{background:var(--pink-dark); transform:translateY(-2px);}
+.btn.btn-outline{background:#fff; color:var(--cocoa); border:2px solid var(--pink);}
+.btn.btn-outline:hover{background:var(--blush);}
+.btn.btn-dark{background:var(--cocoa); color:#fff;}
+.btn.btn-dark:hover{background:var(--choc);}
+.btn.sm{padding:8px 16px; font-size:14px;}
+
+/* ---------- Шапка ---------- */
+.site-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(253,246,239,.92); backdrop-filter:blur(6px);
+  border-bottom:3px dashed var(--blush);
+}
+.header-inner{display:flex; align-items:center; gap:18px; padding:12px 20px; max-width:1280px; margin:0 auto;}
+.logo{display:flex; align-items:center; gap:14px; font-family:Georgia,serif; color:var(--cocoa); font-weight:bold; font-size:30px; white-space:nowrap; flex:0 0 auto;}
+.logo img{width:72px; height:72px; flex:0 0 72px; object-fit:cover; border-radius:50%; border:2px solid var(--blush); background:#fff; box-shadow:0 2px 6px rgba(107,58,82,.12);}
+.logo small{display:block; font-size:13px; font-weight:normal; color:var(--pink-dark); letter-spacing:1px;}
+/* Вязаная корзина и избранное (клубки-иконки) */
+.actions{display:flex; align-items:center; gap:10px; margin-left:auto;}
+.icon-btn{
+  position:relative; width:46px; height:46px; border-radius:50%;
+  background:var(--blush); border:2px solid var(--pink);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+  transition:transform .15s, background .2s;
+}
+.icon-btn:hover{background:var(--pink); color:#fff; transform:translateY(-2px);}
+.icon-btn svg{width:22px; height:22px; stroke:var(--cocoa); fill:none; stroke-width:2;}
+.icon-btn:hover svg{stroke:#fff;}
+.badge{
+  position:absolute; top:-6px; right:-6px;
+  background:var(--honey); color:var(--choc);
+  font-size:11px; font-weight:bold; min-width:20px; height:20px;
+  border-radius:10px; display:flex; align-items:center; justify-content:center; padding:0 4px;
+}
+.search-box{display:flex; align-items:center; background:#fff; border:2px solid var(--blush); border-radius:40px; padding:6px 6px 6px 14px;}
+.search-box input{border:none; outline:none; font-family:inherit; font-size:14px; background:transparent; width:140px;}
+.search-box svg{width:20px; height:20px; stroke:var(--cocoa); fill:none; stroke-width:2;}
+.burger{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  width:46px; height:46px; flex:0 0 46px; padding:0;
+  background:var(--blush); border:2px solid var(--pink); border-radius:50%;
+  cursor:pointer; transition:transform .15s, background .2s;
+}
+.burger:hover{background:var(--pink); transform:translateY(-2px);}
+.burger span{width:22px; height:3px; background:var(--cocoa); border-radius:2px; transition:background .2s;}
+.burger:hover span{background:#fff;}
+
+/* ---------- Боковое меню ---------- */
+.side-menu{
+  position:fixed; top:0; left:0; bottom:0; z-index:100;
+  width:300px; max-width:85vw; padding:22px 22px 28px;
+  background:var(--cream); border-right:3px dashed var(--blush);
+  box-shadow:8px 0 30px rgba(107,58,82,.18);
+  display:flex; flex-direction:column; overflow-y:auto;
+  transform:translateX(-100%); visibility:hidden;
+  transition:transform .28s ease, visibility 0s linear .28s;
+}
+.side-menu.open{transform:translateX(0); visibility:visible; transition:transform .28s ease, visibility 0s;}
+.side-menu-head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; margin-bottom:14px; border-bottom:3px dashed var(--blush);}
+.side-menu-title{font-family:Georgia,serif; font-size:24px; font-weight:bold; color:var(--cocoa);}
+.side-close{
+  width:40px; height:40px; border-radius:50%; cursor:pointer;
+  background:#fff; border:2px solid var(--pink); color:var(--cocoa);
+  font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center;
+  transition:background .2s, color .2s, transform .15s;
+}
+.side-close:hover{background:var(--pink); color:#fff; transform:rotate(90deg);}
+.side-nav{display:flex; flex-direction:column; gap:4px;}
+.side-nav a{
+  display:block; padding:12px 14px; border-radius:14px;
+  color:var(--cocoa); font-family:Georgia,serif; font-weight:bold; font-size:17px;
+  border:2px solid transparent; transition:background .2s, border-color .2s, color .2s;
+}
+.side-nav a:hover{background:var(--blush); border-color:var(--blush); color:var(--pink-dark);}
+.side-nav a.active{background:var(--blush); border-color:var(--pink); color:var(--pink-dark);}
+.side-menu-foot{margin-top:auto; padding-top:18px; border-top:3px dashed var(--blush); font-size:14px; color:var(--cocoa);}
+.side-menu-foot h4{font-family:Georgia,serif; margin-bottom:8px; font-size:16px;}
+.side-menu-foot a{color:var(--pink-dark);}
+.side-menu-foot span{opacity:.8;}
+.side-overlay{
+  position:fixed; inset:0; z-index:90;
+  background:rgba(62,42,46,.45); backdrop-filter:blur(2px);
+  opacity:0; visibility:hidden;
+  transition:opacity .25s, visibility 0s linear .25s;
+}
+.side-overlay.show{opacity:1; visibility:visible; transition:opacity .25s, visibility 0s;}
+body.menu-open{overflow:hidden;}
+
+/* ---------- Герой ---------- */
+.hero{
+  position:relative; text-align:center; padding:70px 20px 60px; overflow:hidden;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(231,184,114,.28), transparent 40%),
+    radial-gradient(circle at 10% 85%, rgba(226,118,154,.25), transparent 40%),
+    var(--cream);
+}
+.hero .yarn-deco{
+  position:absolute; object-fit:cover; border-radius:50%;
+  border:3px solid rgba(255,255,255,.8);
+  box-shadow:0 6px 16px rgba(107,58,82,.18);
+  opacity:.85; pointer-events:none; z-index:0;
+}
+.hero .yd1{top:24px; left:5%; width:96px; height:96px;}
+.hero .yd2{bottom:22px; right:5%; width:130px; height:130px; opacity:.8;}
+.hero .yd3{top:20px; right:12%; width:66px; height:66px;}
+.hero .yd4{bottom:16px; left:16%; width:78px; height:78px;}
+.hero .yd5{top:46%; left:1.5%; width:54px; height:54px; opacity:.7;}
+.hero .yd6{top:42%; right:1.5%; width:58px; height:58px; opacity:.7;}
+.hero .yd7{top:6px; left:28%; width:48px; height:48px; opacity:.65;}
+.hero .container{position:relative; z-index:1;}
+.hero h1{font-size:52px; color:var(--cocoa); margin-bottom:14px; letter-spacing:.5px;}
+.hero h1 span{color:var(--pink-dark);}
+.hero .sub{font-family:Georgia,serif; font-style:italic; font-size:20px; color:var(--cocoa); opacity:.85; max-width:620px; margin:0 auto 28px;}
+.hero .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+.hero::before{
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background:
+    radial-gradient(circle at 20% 120%, rgba(226,118,154,.12), transparent 40%),
+    radial-gradient(circle at 85% -20%, rgba(233,184,114,.18), transparent 42%);
+}
+
+/* ---------- Секции ---------- */
+.section{padding:56px 20px;}
+.section h2{text-align:center; font-size:34px; margin-bottom:10px;}
+.section .lead{text-align:center; color:var(--cocoa); opacity:.8; max-width:640px; margin:0 auto 34px;}
+
+/* Вязаная рамка-нитка */
+.knit-frame{position:relative; border:4px solid var(--blush); border-radius:18px; padding:10px;}
+.knit-frame::before{content:''; position:absolute; inset:6px; border:2px dashed var(--pink); border-radius:12px; pointer-events:none; opacity:.5;}
+
+/* Преимущества */
+.features{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px;}
+.feature{background:#fff; border:3px solid var(--blush); border-radius:20px; padding:14px 14px 22px; text-align:center; box-shadow:0 8px 20px rgba(107,58,82,.08); transition:transform .18s, box-shadow .18s; overflow:hidden;}
+.feature:hover{transform:translateY(-4px); box-shadow:0 14px 28px rgba(107,58,82,.14);}
+.feature .ico{width:64px; height:64px; border-radius:50%; background:var(--blush); margin:8px auto 14px; display:flex; align-items:center; justify-content:center;}
+.feature .ico svg{width:32px; height:32px; stroke:var(--cocoa); fill:none; stroke-width:2;}
+.feature-media{position:relative; aspect-ratio:4/3; border-radius:14px; overflow:hidden; background:var(--blush); margin-bottom:14px;}
+.feature-media img{width:100%; height:100%; object-fit:cover; transition:transform .3s;}
+.feature:hover .feature-media img{transform:scale(1.06);}
+.feature-media::after{content:''; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 3px rgba(255,255,255,.35); pointer-events:none;}
+.feature h3{font-size:19px; margin-bottom:6px;}
+.feature p{font-size:14px; opacity:.85; padding:0 4px;}
+.features-section{position:relative; background:linear-gradient(180deg, var(--cream), #fff);}
+.features-section h2::after{content:''; display:block; width:72px; height:4px; margin:12px auto 0; border-radius:2px; background:repeating-linear-gradient(90deg, var(--pink) 0 8px, var(--blush) 8px 16px);}
+
+/* Карточки товаров */
+.products-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:22px;}
+.product-card{position:relative; background:#fff; border:3px solid var(--blush); border-radius:18px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 6px 16px rgba(107,58,82,.06); transition:transform .18s, box-shadow .18s;}
+.product-card:hover{transform:translateY(-4px); box-shadow:0 12px 26px rgba(107,58,82,.14);}
+.thumb{position:relative; background:var(--blush); aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.thumb img{width:100%; height:100%; object-fit:cover; transition:transform .25s;}
+.product-card:hover .thumb img{transform:scale(1.05);}
+.thumb .knit{position:absolute; width:120px; height:120px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, var(--yarn), var(--pink) 60%, var(--pink-dark));}
+.tag{position:absolute; top:10px; left:10px; background:var(--honey); color:var(--choc); font-size:12px; font-weight:bold; padding:4px 10px; border-radius:20px;}
+.tag.fav{background:var(--green); color:#2e3b2e;}
+.product-info{padding:14px 16px 18px; display:flex; flex-direction:column; flex:1;}
+.product-info h3{font-size:17px; margin-bottom:4px;}
+.product-info h3 a{color:inherit;}
+.product-info .desc{font-size:13px; opacity:.75; margin-bottom:10px; flex:1;}
+.product-info .row{display:flex; align-items:center; justify-content:space-between;}
+.price{font-family:Georgia,serif; color:var(--cocoa); font-weight:bold; font-size:19px;}
+.fav-btn{
+  width:40px; height:40px; flex:0 0 40px; border-radius:50%; cursor:pointer;
+  background:var(--blush); border:2px solid var(--pink);
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .15s, background .2s;
+}
+.fav-btn svg{width:20px; height:20px; stroke:var(--cocoa); fill:none; stroke-width:2; pointer-events:none;}
+.fav-btn:hover{transform:translateY(-2px);}
+.fav-btn.in-fav{background:var(--pink); border-color:var(--pink-dark);}
+.fav-btn.in-fav svg{fill:#fff; stroke:#fff;}
+.row.frows{display:flex; align-items:center; gap:8px;}
+
+/* Карточка-«свитер»: имитация панч-петель на верхнем крае */
+.product-card.knit-card{position:relative;}
+.product-card.knit-card::before{
+  content:''; position:absolute; top:0; left:0; right:0; height:14px; z-index:2;
+  background:radial-gradient(circle at 50% -6px, var(--blush) 10px, transparent 11px);
+  background-size:22px 22px; background-position:center -6px; repeat-x;
+  opacity:.7;
+}
+
+/* Кнопка удаления из «Любимого» */
+.fav-remove{
+  position:absolute; top:10px; right:10px; z-index:5;
+  width:30px; height:30px; border-radius:50%; cursor:pointer;
+  background:rgba(255,255,255,.92); border:2px solid var(--pink);
+  color:var(--pink-dark); font-size:18px; font-weight:bold; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  transition:transform .15s, background .2s, color .2s;
+}
+.fav-remove:hover{background:var(--pink); color:#fff; transform:scale(1.1) rotate(90deg);}
+
+/* Фильтры каталога */
+.filters{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:30px;}
+.fbtn{cursor:pointer; border:2px solid var(--blush); background:#fff; color:var(--cocoa); padding:9px 18px; border-radius:40px; font-family:inherit; font-weight:600; font-size:14px;}
+.fbtn:hover{border-color:var(--pink);}
+.fbtn.active{background:var(--pink); border-color:var(--pink); color:#fff;}
+
+/* Формы */
+.field{margin-bottom:16px;}
+.field label{display:block; font-family:Georgia,serif; color:var(--cocoa); margin-bottom:6px; font-weight:bold;}
+.field input, .field textarea, .field select{
+  width:100%; padding:12px 14px; border:2px solid var(--blush); border-radius:12px;
+  font-family:inherit; font-size:15px; background:#fff; color:var(--choc); outline:none;
+}
+.field input:focus, .field textarea:focus, .field select:focus{border-color:var(--pink);}
+
+/* Таблица корзины */
+.cart-table{width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 6px 16px rgba(107,58,82,.06);}
+.cart-table th{background:var(--cocoa); color:#fff; font-family:Georgia,serif; padding:12px; text-align:left;}
+.cart-table td{padding:12px; border-top:2px dashed var(--blush); vertical-align:middle;}
+.cart-table .mini-knit{width:56px; height:56px; border-radius:50%; background:radial-gradient(circle at 35% 35%, var(--yarn), var(--pink) 60%, var(--cocoa));}
+.total-bar{display:flex; justify-content:flex-end; align-items:center; gap:16px; margin-top:18px; flex-wrap:wrap;}
+
+/* Секция о нас */
+.about-wrap{display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center;}
+.about-art{position:relative; min-height:280px;}
+.about-art .about-knit{
+  width:220px; height:220px; object-fit:cover; border-radius:50%;
+  border:5px solid #fff; box-shadow:0 10px 24px rgba(107,58,82,.16);
+}
+.about-art .about-needles{
+  position:absolute; width:170px; height:170px; object-fit:cover;
+  border-radius:24px; border:5px solid #fff; box-shadow:0 10px 24px rgba(107,58,82,.16);
+  top:44px; left:130px; transform:rotate(-7deg); background:#fff;
+}
+.about-text p{margin-bottom:12px; font-size:16px;}
+
+/* Контакты */
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:start;}
+.info-list{list-style:none;}
+.info-list li{padding:10px 0; border-bottom:2px dashed var(--blush); font-size:16px;}
+.info-list li b{font-family:Georgia,serif; color:var(--cocoa);}
+
+/* Подвал */
+.site-footer{background:var(--cocoa); color:var(--cream); margin-top:40px;}
+.footer-inner{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; padding:36px 20px; max-width:1180px; margin:0 auto;}
+.footer-inner h4{font-family:Georgia,serif; color:#fff; margin-bottom:12px; font-size:17px;}
+.footer-inner a{color:var(--blush);}
+.footer-inner a:hover{color:#fff;}
+.copy{text-align:center; padding:16px; border-top:2px dashed rgba(255,255,255,.2); font-size:13px; opacity:.8;}
+@media (max-width:900px){
+  .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .footer-inner > div:last-child{grid-column:1 / -1;}
+}
+@media (max-width:560px){
+  .footer-inner{grid-template-columns:1fr;}
+  .footer-inner > div:last-child{grid-column:auto;}
+}
+
+/* ---------- Хлебные крошки ---------- */
+.crumbs{max-width:1180px; margin:0 auto; padding:20px 20px 0; font-size:14px; color:var(--cocoa); opacity:.85;}
+.crumbs a{color:var(--pink-dark);}
+
+/* ---------- Уведомление ---------- */
+.notice{background:var(--green); color:#1e2b1e; border-radius:12px; padding:20px; text-align:center; font-weight:600; margin-bottom:20px;}
+
+/* ---------- Вязаные декоративные решения ---------- */
+.yarn-divider{display:flex; align-items:center; gap:14px; margin:8px auto 2px; max-width:420px;}
+.yarn-divider::before, .yarn-divider::after{
+  content:''; flex:1; height:3px; border-radius:2px;
+  background:repeating-linear-gradient(90deg, var(--pink) 0 12px, var(--blush) 12px 22px);
+  opacity:.6;
+}
+.yarn-divider .ball{
+  width:26px; height:26px; border-radius:50%; flex:0 0 26px;
+  background:radial-gradient(circle at 35% 32%, var(--yarn), var(--pink) 60%, var(--pink-dark));
+  box-shadow:0 2px 6px rgba(198,90,130,.4);
+}
+
+.section.stitched{border:2px dashed var(--pink); border-radius:22px; margin:32px 12px; padding-top:44px; position:relative;}
+.section.stitched::before{
+  content:'✂'; position:absolute; top:-16px; left:50%; transform:translateX(-50%);
+  width:34px; height:34px; border-radius:50%; background:var(--cream);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--pink-dark); font-size:16px; border:2px dashed var(--pink);
+}
+
+.product-card .mini-moto{
+  position:absolute; top:12px; right:12px; width:40px; height:40px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, var(--yarn), var(--honey) 60%, #c9a05a);
+  display:none; align-items:center; justify-content:center;
+  font-family:Georgia,serif; font-weight:bold; color:var(--choc); font-size:11px;
+}
+.product-card:hover .mini-moto{display:flex;}
+
+/* Кнопка «Войти» / «Аккаунт» в шапке */
+.auth-slot{margin-left:2px; display:inline-flex; align-items:center;}
+.auth-slot .btn{padding:8px 16px; font-size:14px; white-space:nowrap;}
+.btn-account{background:var(--cocoa);}
+.btn-account:hover{background:var(--choc);}
+
+/* ---------- Адаптив ---------- */
+@media (max-width:1100px){
+  .search-box input{width:110px;}
+}
+@media (max-width:860px){
+  .about-wrap, .contact-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:34px;}
+  .search-box input{width:96px;}
+}
+@media (max-width:800px){
+  .logo > span{display:none;}
+}
+@media (max-width:640px){
+  .header-inner{gap:6px; padding:10px 10px;}
+  .logo{font-size:17px; gap:7px;}
+  .logo img{width:56px; height:56px; flex-basis:56px;}
+  .actions{gap:5px; flex:1; min-width:0; margin-left:0;}
+  .icon-btn, .burger{width:36px; height:36px; flex:0 0 36px;}
+  .icon-btn svg{width:19px; height:19px;}
+  .burger span{width:18px;}
+  .search-box{flex:1; min-width:0; padding:4px 4px 4px 10px;}
+  .search-box input{width:100%; flex:1; min-width:0; font-size:13px;}
+  .search-box svg{flex:0 0 17px; width:17px; height:17px;}
+  .auth-slot{flex:0 0 auto;}
+  .auth-slot .btn{padding:6px 10px; font-size:12px;}
+  .hero .yd1{top:8px; left:10px; width:56px; height:56px;}
+  .hero .yd3{display:block; top:8px; right:10px; width:48px; height:48px;}
+  .hero .yd4{display:block; bottom:10px; left:10px; width:52px; height:52px;}
+  .hero .yd2{bottom:10px; right:10px; width:64px; height:64px;}
+  .hero .yd5, .hero .yd6, .hero .yd7{display:none;}
+}
+@media (max-width:520px){
+  .hero .sub{font-size:17px;}
+  .auth-slot .btn{padding:6px 9px; font-size:12px;}
+}
+@media (max-width:380px){
+  .header-inner{gap:5px; padding:8px 8px;}
+  .actions{gap:4px;}
+  .actions .icon-btn, .burger{width:32px; height:32px; flex:0 0 32px;}
+  .burger span{width:16px; height:3px;}
+  .logo img{width:48px; height:48px; flex-basis:48px;}
+  .search-box{padding:3px 3px 3px 8px;}
+  .search-box input{font-size:12px;}
+  .search-box svg{flex:0 0 15px; width:15px; height:15px;}
+  .auth-slot .btn{padding:5px 7px; font-size:11px;}
+  .about-art{min-height:230px;}
+  .about-art .about-knit{width:170px; height:170px;}
+  .about-art .about-needles{width:140px; height:140px; left:105px; top:36px;}
+}

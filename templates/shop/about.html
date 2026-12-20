@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}О нас — Мягкие Лапки{% endblock %}
+{% block description %}О мастерской вязаных игрушек и сувениров «Мягкие Лапки» — как мы вяжем и почему ручная работа.{% endblock %}
+
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'shop:index' %}">Главная</a> / О нас
+</nav>
+
+<section class="section">
+  <div class="container">
+    <h2>О мастерской</h2>
+    <p class="lead">«Мягкие Лапки» — это маленькая мастерская, где вяжут с душой.</p>
+    <div class="about-wrap">
+      <div class="about-art">
+        <img class="about-knit" src="{% static 'img/decor/yarn-skein-pink.jpg' %}" alt="Моток розовой пряжи">
+        <img class="about-needles" src="{% static 'img/decor/knitting-needles.jpg' %}" alt="Спицы для вязания с пряжей">
+      </div>
+      <div class="about-text">
+        <p>Мы начали с одного вязаного кота и веры в то, что рукоделие делает мир теплее. Сегодня
+        «Мягкие Лапки» — мастерская вязаных игрушек-сувениров и тёплой сезонной одежды.</p>
+        <p>Каждая игрушка связана вручную: от подбора пряжи до последнего стежка. Мы используем
+        гипоаллергенные материалы и безопасный наполнитель, чтобы подарок радовал и детей, и взрослых.</p>
+        <p>Делаем игрушки-сувениры на подарок и тёплую одежду: варежки, носки, шапки и шарфы — всё,
+        что согревает в холодные дни.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section features-section">
+  <div class="container">
+    <h2>Как мы вяжем</h2>
+    <p class="lead">Три простых шага от пряжи до вашего подарка</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/feature-materials.jpg' %}" alt="Подбираем пряжу"></div>
+        <h3>Подбираем пряжу</h3>
+        <p>Мягкая, тёплая, гипоаллергенная — подходит даже самым маленьким.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/feature-handmade.jpg' %}" alt="Вяжем вручную"></div>
+        <h3>Вяжем вручную</h3>
+        <p>Медленно и с настроением. Каждая петля — ручная, каждая игрушка уникальна.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/feature-gift.jpg' %}" alt="Упаковываем"></div>
+        <h3>Упаковываем</h3>
+        <p>Кладём в подарочную упаковку с открыткой — подарок готов сразу.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

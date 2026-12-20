@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Любимое — Мягкие Лапки{% endblock %}
+{% block description %}Сохранённые вязаные игрушки-сувениры и одежда — ваше любимое в «Мягких Лапках».{% endblock %}
+
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'shop:index' %}">Главная</a> / Любимое
+</nav>
+
+<section class="section">
+  <div class="container">
+    <h2>Любимое</h2>
+    <p class="lead">Сохраните милые вещи — они появятся здесь</p>
+
+    <div id="fav-empty" class="empty-state" style="display:none;">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      </div>
+      <h3>Пока пусто</h3>
+      <p>Добавьте игрушки и одежду в избранное, чтобы не потерять их.</p>
+      <a class="btn" href="{% url 'shop:products' %}">Перейти в каталог</a>
+    </div>
+
+    <div class="products-grid" id="fav-grid"></div>
+  </div>
+</section>
+{% endblock %}

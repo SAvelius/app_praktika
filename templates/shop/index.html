@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Мягкие Лапки — вязаные игрушки и сувениры{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <img class="yarn-deco yd1" src="{% static 'img/decor/yarn-skein-pink.jpg' %}" alt="" aria-hidden="true">
+  <img class="yarn-deco yd2" src="{% static 'img/decor/yarn-skein-mint.jpg' %}" alt="" aria-hidden="true">
+  <img class="yarn-deco yd3" src="{% static 'img/decor/yarn-skein-mint.jpg' %}" alt="" aria-hidden="true">
+  <img class="yarn-deco yd4" src="{% static 'img/decor/yarn-skein-pink.jpg' %}" alt="" aria-hidden="true">
+  <img class="yarn-deco yd5" src="{% static 'img/decor/yarn-skein-pink.jpg' %}" alt="" aria-hidden="true">
+  <img class="yarn-deco yd6" src="{% static 'img/decor/yarn-skein-mint.jpg' %}" alt="" aria-hidden="true">
+  <img class="yarn-deco yd7" src="{% static 'img/decor/yarn-skein-mint.jpg' %}" alt="" aria-hidden="true">
+  <div class="container">
+    <h1>Мягкие <span>Лапки</span></h1>
+    <div class="yarn-divider"><span class="ball"></span></div>
+    <p class="sub">Вязаные игрушки-сувениры и тёплая одежда ручной работы. Каждая вещь связана с душой — как подарок, который помнят.</p>
+    <div class="cta-row">
+      <a class="btn wrapped" href="{% url 'shop:products' %}">Выбрать игрушку</a>
+      <a class="btn btn-outline wrapped" href="{% url 'shop:about' %}">Как вяжем</a>
+    </div>
+  </div>
+</section>
+
+<section class="section features-section">
+  <div class="container">
+    <h2>Почему «Мягкие Лапки»</h2>
+    <p class="lead">Мы вяжем игрушки и сувениры, которые хочется дарить и получать.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/feature-handmade.jpg' %}" alt="Ручная работа"></div>
+        <h3>Ручная работа</h3>
+        <p>Каждая игрушка связана вручную, в единственном или ограниченном тираже.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/feature-materials.jpg' %}" alt="Безопасные материалы"></div>
+        <h3>Безопасные материалы</h3>
+        <p>Гипоаллергенная пряжа, качественный наполнитель — безопасно даже детям.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/feature-gift.jpg' %}" alt="Подарочная подача"></div>
+        <h3>Подарочная подача</h3>
+        <p>Аккуратная упаковка и открытка с пожеланием — подарок готов сразу.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-media"><img src="{% static 'img/features/feature-delivery.jpg' %}" alt="Быстрая доставка"></div>
+        <h3>Быстрая доставка</h3>
+        <p>Отправим по России, чтобы ваш подарок приехал вовремя.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--blush);">
+  <div class="container">
+    <h2>Хит-товары</h2>
+    <p class="lead">Что покупают чаще всего — листайте подборку</p>
+
+    <div class="swiper hero-swiper">
+      <div class="swiper-wrapper">
+        {% for p in featured %}
+        <div class="swiper-slide">
+          <div class="product-card knit-card" data-category="{{ p.category }}">
+            <a href="{% url 'shop:product' p.slug %}" class="thumb">
+              {% if p.image %}
+              <img src="{% static p.image %}" alt="{{ p.name }}">
+              {% else %}
+              <div class="knit"></div>
+              {% endif %}
+              {% if p.tag %}<span class="tag{% if p.tag_class %} {{ p.tag_class }}{% endif %}">{{ p.tag }}</span>{% endif %}
+            </a>
+            <div class="product-info">
+              <h3><a href="{% url 'shop:product' p.slug %}">{{ p.name }}</a></h3>
+              <p class="desc">{{ p.short }}</p>
+              <div class="row frows">
+                <span class="price">{{ p.price_fmt }} ₽</span>
+                <button class="btn sm" data-add-cart="{{ p.id }}" data-name="{{ p.name }}" data-price="{{ p.price }}">В корзину</button>
+                <button class="fav-btn" data-fav="{{ p.id }}" title="В избранное" aria-label="В избранное">
+                  <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="swiper-button-prev" role="button" tabindex="0" aria-label="Предыдущий товар"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></div>
+      <div class="swiper-button-next" role="button" tabindex="0" aria-label="Следующий товар"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-wrap">
+    <div class="about-art">
+      <img class="about-knit" src="{% static 'img/decor/yarn-skein-pink.jpg' %}" alt="Моток розовой пряжи">
+      <img class="about-needles" src="{% static 'img/decor/knitting-needles.jpg' %}" alt="Спицы для вязания с пряжей">
+    </div>
+    <div class="about-text">
+      <h2>Делаем мягко</h2>
+      <p>«Мягкие Лапки» — небольшая мастерская вязаных сувениров. Мы верим, что рукоделие делает мир теплее, поэтому каждая лапка связана с настроением.</p>
+      <p>Делаем игрушки-сувениры на подарок и тёплую сезонную одежду: варежки, носки, шапки и шарфы.</p>
+      <a class="btn btn-outline" href="{% url 'shop:about' %}">Узнать о нас</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

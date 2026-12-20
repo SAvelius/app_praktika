@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }} — Мягкие Лапки{% endblock %}
+{% block description %}{{ product.name }} — вязаная игрушка ручной работы. {{ product.price_fmt }} ₽.{% endblock %}
+
+{% block content %}
+<nav class="crumbs">
+  <a href="{% url 'shop:index' %}">Главная</a> / <a href="{% url 'shop:products' %}">Каталог</a> / {{ product.name }}
+</nav>
+
+<section class="section">
+  <div class="container product-detail">
+    <div class="pd-thumb">
+      {% if product.image %}
+      <img src="{% static product.image %}" alt="{{ product.name }}">
+      {% else %}
+      <div class="knit"></div>
+      {% endif %}
+    </div>
+    <div class="pd-info">
+      <h1>{{ product.name }}</h1>
+      <div class="pd-price">{{ product.price_fmt }} ₽</div>
+      <p class="pd-desc">{{ product.description }}</p>
+      <ul class="pd-meta">
+        {% for label, value in product.meta %}
+        <li><b>{{ label }}</b> {{ value }}</li>
+        {% endfor %}
+      </ul>
+      <div class="pd-actions">
+        <div class="qty" data-qty-for="{{ product.id }}">
+          <button type="button" data-dec="{{ product.id }}">−</button><span id="pd-qty">1</span><button type="button" data-inc="{{ product.id }}">+</button>
+        </div>
+        <button class="btn" data-add-cart="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}">В корзину</button>
+        <button class="btn btn-outline" data-fav="{{ product.id }}">В избранное</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

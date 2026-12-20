@@ -1,0 +1,100 @@
+/* ============================================================
+   Мягкие Лапки — стили отдельных страниц и Swiper-слайдера
+   ============================================================ */
+
+/* ---------- Карточка товара (страница товара) ---------- */
+.product-detail{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start;}
+.pd-thumb{position:relative; aspect-ratio:1/1; background:var(--blush); border-radius:20px; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+.pd-thumb img{width:100%; height:100%; object-fit:cover;}
+.pd-thumb .knit{width:220px; height:220px;}
+@media (max-width:760px){.product-detail{grid-template-columns:1fr;}}
+.pd-info h1{font-size:30px; margin-bottom:6px;}
+.pd-price{font-family:Georgia,serif; color:var(--cocoa); font-weight:bold; font-size:28px; margin:10px 0 16px;}
+.pd-desc{margin-bottom:20px; opacity:.9;}
+.pd-meta{list-style:none; margin:18px 0; font-size:14px; opacity:.85;}
+.pd-meta li{padding:6px 0; border-bottom:2px dashed var(--blush);}
+.pd-meta li b{font-family:Georgia,serif; color:var(--cocoa);}
+.pd-actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px; align-items:center;}
+.qty{display:flex; align-items:center; gap:10px; background:#fff; border:2px solid var(--blush); padding:8px 12px; border-radius:40px;}
+.qty button{border:none; background:var(--blush); width:34px; height:34px; border-radius:50%; font-size:18px; font-weight:bold; cursor:pointer;}
+.qty span{font-size:18px; font-weight:bold; min-width:20px; text-align:center;}
+
+/* ---------- Корзина ---------- */
+.cart-note{background:var(--blush); border-radius:12px; padding:14px 18px; margin-bottom:20px; font-size:15px;}
+
+/* ---------- Пустое состояние (Любимое) ---------- */
+.empty-state{text-align:center; padding:40px 20px; background:#fff; border:3px dashed var(--blush); border-radius:18px;}
+.empty-state .ico{width:70px; height:70px; border-radius:50%; background:var(--blush); margin:0 auto 16px; display:flex; align-items:center; justify-content:center;}
+.empty-state .ico svg{width:36px; height:36px; stroke:var(--cocoa); fill:none; stroke-width:2;}
+.empty-state h3{font-size:20px; margin-bottom:8px;}
+.empty-state p{opacity:.8; margin-bottom:18px;}
+
+/* ---------- Вход / Регистрация ---------- */
+.auth-wrap{max-width:420px; margin:0 auto;}
+.auth-card{background:#fff; border:3px solid var(--blush); border-radius:20px; padding:30px 28px; box-shadow:0 10px 26px rgba(107,58,82,.1);}
+.auth-card h2{text-align:center; margin-bottom:4px; font-size:26px;}
+.auth-card .lead{text-align:center; color:var(--cocoa); opacity:.75; margin:0 0 20px; font-size:14px;}
+.auth-hint{display:block; margin-top:6px; font-size:12px; opacity:.7;}
+.auth-alt{text-align:center; margin-top:16px; font-size:14px; color:var(--cocoa); opacity:.85;}
+.auth-alt a{font-weight:bold; color:var(--pink-dark);}
+.auth-msg{display:none; margin-top:12px; text-align:center; font-weight:600;}
+.auth-msg.ok{color:var(--green);}
+.auth-msg.error{color:var(--pink-dark);}
+
+/* ---------- Аккаунт ---------- */
+.acc-header{display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:space-between; max-width:1180px; margin:0 auto 24px; padding:0 20px;}
+.acc-hello h1{font-size:30px; margin-bottom:2px;}
+.acc-hello p{color:var(--cocoa); opacity:.75;}
+.stat-card{background:#fff; border:3px solid var(--blush); border-radius:18px; padding:20px; text-align:center;}
+.stat-card .val{font-family:Georgia,serif; font-weight:bold; color:var(--cocoa); font-size:30px;}
+.stat-card .lab{color:var(--cocoa); opacity:.7; font-size:13px; margin-top:4px;}
+.stats-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; max-width:1180px; margin:0 auto 30px; padding:0 20px;}
+.orders-box{max-width:1180px; margin:0 auto; padding:0 20px;}
+.order-card{background:#fff; border:2px solid var(--blush); border-radius:16px; padding:18px; margin-bottom:14px;}
+.order-top{display:flex; justify-content:space-between; flex-wrap:wrap; margin-bottom:8px;}
+.order-top b{font-family:Georgia,serif; color:var(--cocoa);}
+.order-items{font-size:14px; opacity:.85;}
+.order-total{font-weight:bold; color:var(--cocoa); margin-top:6px;}
+.guest-note{text-align:center; padding:50px 20px; background:#fff; border:3px dashed var(--blush); border-radius:18px; max-width:560px; margin:0 auto;}
+.guest-note h2{margin-bottom:8px;}
+.guest-note p{margin-bottom:18px; opacity:.8;}
+
+/* ---------- Swiper: слайдер «Хит-товары» на главной ---------- */
+.hero-swiper{position:relative; padding:6px 4px 64px;}
+.hero-swiper .swiper-slide{height:auto;}
+.hero-swiper .swiper-slide .product-card{height:100%;}
+.hero-swiper .swiper-button-prev,
+.hero-swiper .swiper-button-next{
+  top:auto; bottom:8px; margin-top:0; z-index:20;
+  width:46px; height:46px; border-radius:10px;
+  background:#fff; border:2px solid var(--pink);
+  box-shadow:0 4px 10px rgba(107,58,82,.12);
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; pointer-events:auto; padding:0;
+  touch-action:manipulation;
+  transition:background .2s, transform .15s;
+}
+.hero-swiper .swiper-button-prev::after,
+.hero-swiper .swiper-button-next::after{display:none; content:none;}
+.hero-swiper .swiper-button-prev svg,
+.hero-swiper .swiper-button-next svg{
+  width:22px; height:22px; stroke:var(--cocoa); fill:none; stroke-width:2.4;
+  stroke-linecap:round; stroke-linejoin:round; pointer-events:none;
+}
+.hero-swiper .swiper-button-prev:hover,
+.hero-swiper .swiper-button-next:hover{background:var(--pink); transform:translateY(-2px);}
+.hero-swiper .swiper-button-prev:hover svg,
+.hero-swiper .swiper-button-next:hover svg{stroke:#fff;}
+.hero-swiper .swiper-button-disabled{opacity:.45; cursor:default;}
+.hero-swiper .swiper-button-prev:focus-visible,
+.hero-swiper .swiper-button-next:focus-visible{outline:3px solid var(--pink-dark); outline-offset:2px;}
+.hero-swiper .swiper-button-prev{left:calc(50% - 84px);}
+.hero-swiper .swiper-button-next{right:calc(50% - 84px);}
+.hero-swiper .swiper-pagination{
+  --swiper-pagination-color:var(--pink-dark);
+  --swiper-pagination-bullet-inactive-color:var(--pink);
+  --swiper-pagination-bullet-inactive-opacity:.45;
+  width:auto; left:50%; transform:translateX(-50%);
+  bottom:20px; z-index:5;
+}
+.hero-swiper .swiper-pagination-bullet{pointer-events:auto;}
