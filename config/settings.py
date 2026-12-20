@@ -10,22 +10,64 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
+def _env_list(name):
+    return [item.strip() for item in os.environ.get(name, '').split(',') if item.strip()]
+
+
+ON_VERCEL = os.environ.get('VERCEL') == '1' or bool(os.environ.get('VERCEL_URL'))
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-sz)8xq0j=s5cnth(plnl9h_ps8wv*buk1%&!h1z-3)7luqwc$n'
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-sz)8xq0j=s5cnth(plnl9h_ps8wv*buk1%&!h1z-3)7luqwc$n',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# На Vercel DEBUG по умолчанию выключен; локально — включён.
+DEBUG = os.environ.get('DJANGO_DEBUG', '0' if ON_VERCEL else '1').strip().lower() in (
+    '1', 'true', 'yes', 'on',
+)
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'testserver']
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    'testserver',
+    '.vercel.app',
+    'app-praktika.vercel.app',
+]
+ALLOWED_HOSTS += _env_list('DJANGO_ALLOWED_HOSTS')
+for _vercel_host in (
+    os.environ.get('VERCEL_URL'),
+    os.environ.get('VERCEL_PROJECT_PRODUCTION_URL'),
+):
+    if _vercel_host:
+        ALLOWED_HOSTS.append(_vercel_host.replace('https://', '').replace('http://', '').strip('/'))
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.vercel.app',
+    'https://app-praktika.vercel.app',
+]
+CSRF_TRUSTED_ORIGINS += _env_list('DJANGO_CSRF_TRUSTED_ORIGINS')
+for _vercel_host in (
+    os.environ.get('VERCEL_URL'),
+    os.environ.get('VERCEL_PROJECT_PRODUCTION_URL'),
+):
+    if _vercel_host:
+        _origin = _vercel_host if _vercel_host.startswith(('http://', 'https://')) else 'https://' + _vercel_host
+        if _origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(_origin)
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+if not DEBUG:
+    CSRF_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = True
 
 
 # Application definition
